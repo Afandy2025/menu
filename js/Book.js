@@ -8,9 +8,12 @@ export class Book {
         this.currentPageIndex = 0; // 0 means cover is closed (or open at start). Let's say 0 is "before first page"
 
         // Configuration
-        this.pageWidth = 3;
-        this.pageHeight = 4.2; // roughly A4 aspect ratio
-        this.pageSegments = 30; // for bending
+        // Configuration
+        // A4 Paper: 210mm x 297mm
+        // Let's use 2.1 x 2.97 units to keep scene scale reasonable
+        this.pageWidth = 2.1;
+        this.pageHeight = 2.97;
+        this.pageSegments = 40; // Higher segments for smoother bend
 
         this.init();
     }

@@ -10,7 +10,8 @@ class App {
         this.scene.background = new THREE.Color(0x111111);
 
         this.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-        this.camera.position.set(0, 5, 12);
+        // Move camera much closer to fill screen with the book
+        this.camera.position.set(0, 1, 5.5);
         this.camera.lookAt(0, 0, 0);
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -21,20 +22,20 @@ class App {
         this.container.appendChild(this.renderer.domElement);
 
         // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
         this.scene.add(ambientLight);
 
-        const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.5); // Boost intensity
         dirLight.position.set(5, 10, 7);
         dirLight.castShadow = true;
-        dirLight.shadow.mapSize.width = 1024;
-        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.mapSize.width = 2048; // Better shadow quality
+        dirLight.shadow.mapSize.height = 2048;
         this.scene.add(dirLight);
 
         // Spot light for focus
-        const spotLight = new THREE.SpotLight(0xffaa55, 0.5);
+        const spotLight = new THREE.SpotLight(0xffaa55, 1.0); // Boost intensity
         spotLight.position.set(0, 8, 0);
-        spotLight.angle = Math.PI / 4;
+        spotLight.angle = Math.PI / 3; // Wider angle
         spotLight.penumbra = 0.5;
         this.scene.add(spotLight);
 
